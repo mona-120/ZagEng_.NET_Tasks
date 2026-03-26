@@ -1,0 +1,64 @@
+1.What are the fundamental differences between the original ASP.NET and ASP.NET Core?
+  -ASP.NET  :  Runs on Windown only.
+  -ASP.NET Core: Runs on Windows,Linux and MacOS (Cross Platform).
+               It's a redesign of ASP.NET. 
+
+
+2.What does it mean for an API to be "Stateless"?
+   -Each request is independent of the other requests.
+
+
+3.Break down the anatomy of an HTTP Request URL?
+   -Scheme (http,https):determine how to communicate with server.
+   -Host 
+   -Path : consists of segments.
+   -Query string
+
+
+4.What are the primary HTTP Methods (Verbs) and their standard uses?
+  -GET: get data from API.
+  -POSt: create new records.
+  -PUT: update exixting records.
+  -DELETE: delete records
+
+
+5.What is the role of Program.cs in an ASP.NET Core application?
+ -Contains the entry point method of application that's build and run the application.
+
+
+6.Why is Swagger/OpenAPI typically enabled only in the "Development" environment?
+ -For Security as Swagger contains all information about your API,That's increase the likelihood of haking your application.
+
+
+7.What is the core concept of "Dependency Injection" (DI)?
+ - Provid instances to the class from the outside instead of letting the class create them itself.
+ -Solve Problems: -tight coupling between classes.
+                  -difficality of maintainability.
+                  -Poor flexibility and scalability.
+                  -Hard to test.
+
+
+8.Explain the three Service Lifetimes in ASP.NET Core DI?
+  -AddTransient: new instance for each service call.
+  -AddScoped: one instance per HTTP request.
+  -AddSingleton: one instance for the entire application lifetime.
+ -Default is 'AddScoped'(Most commonly used).
+
+
+9.Why is it a "Best Practice" to register services against an Interface rather than a concrete Class?
+ -Provide more flexibility if we change implementation without modifying the dependent  code.
+ -Improve Testability as you can use fake implementations for testing easily.
+
+
+10.What are the "Launch Profiles" found in launchSettings.json ?
+ -Predefined settings for running your app in development.
+  -including URLs, environment and launch behavior.
+  -making it easier to test and debug in different scenarios.
+
+
+11.How does JSON facilitate data exchange in APIs?
+ -Facilitates data exchange in APIs.
+ -Easy for humans to read and write.
+ -Supported by almost all programming languages.
+ -Structured Data that make it easy to organize and process.
+ -Standard format for RESTful APIs.

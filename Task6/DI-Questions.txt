@@ -1,0 +1,39 @@
+Question 1 - What is Dependency?
+ Problems are:
+       -Tight Coupling: that 'OrderService' depends on 'EmailSender' , 'FileLogger'.
+       -Inefficient Testing: As we test Actual Database not fake.
+       -Poor Maintainability: if we need addition fetures it's hard to add it.
+       -not flexible to change implementation.
+       -Not Effecient with larg projects.
+
+
+
+Question 2 - Tight Coupling Problem
+   A: Creates its dependancy 'new EmailService()' that cause Tight Coupling Problems.
+   B:use Constructor Injection that avoid Tight Coupling Problem.
+ -Therefore, 'B' is better as it avoid Tight Coupling Problems(Maintainability,flexibility,Scalability,Testing).
+
+
+
+Question 3 - Constructor Injection
+  -First goes to 'Routing' to determine the action and the controller.
+  -Each class is provided with its dependences before starting action by using DI container (create 'SqlRepository' to inject into 'ProductService', then inject 'ProductService' into 'ProductController').
+  -Then execute the action '_productService.AddProduct(name);', call'AddProduct',then call'_repository.Save(product);', then return OK().
+
+
+
+Question 4 - DI Container Registration
+  -Registration A: 
+             Use 'AddTransient' that create an instance for each service injection, then result:{ AreSameInstance = False}
+  -Registration B:
+             Use 'AddScoped' that create one instance per HTTP request, then result :{ AreSameInstance = True } 
+  -Registration C:
+             Use 'AddSingleton' that create One instance for the entire application lifetime, then result :{ AreSameInstance = True } 
+
+
+
+Question 5 - Multiple Registrations
+    Controller A: Single Registration
+            Gets 'builder.Services.AddScoped<IEmailService, MailgunEmailService>();'-> Last Registration.
+   Controller B: Multiple Registrations
+           Gets 3 Registrations.
